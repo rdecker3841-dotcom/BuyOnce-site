@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Buy Once Co. — Products that outlast trends</title>
+  <meta name="description" content="Curated, repairable, lifetime-value products. Buy once, use forever." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#0f1115; --text:#e8eaed; --muted:#9aa0a6; --card:#161a20; --accent:#3ddc97; --danger:#ef4444;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto; }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:1100px; margin:0 auto; padding:24px; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:16px 0; }
+    .logo { font-weight:700; letter-spacing:0.2px; }
+    nav a { margin-left:20px; color:var(--muted); }
+    .hero { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:40px 0; align-items:center; }
+    .hero h1 { font-size:42px; line-height:1.1; margin:0 0 12px; }
+    .hero p { color:var(--muted); margin:0 0 20px; }
+    .btn { display:inline-block; padding:12px 18px; background:var(--accent); color:#0b0d11; border-radius:10px; font-weight:600; }
+    .badges { display:flex; gap:12px; flex-wrap:wrap; margin-top:10px; }
+    .badge { background:var(--card); border:1px solid #232a34; padding:8px 10px; border-radius:10px; color:var(--muted); font-size:14px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .card { background:var(--card); border:1px solid #232a34; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+    .card img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+    .card .content { padding:14px; flex:1; display:flex; flex-direction:column; }
+    .title { font-weight:600; margin-bottom:6px; }
+    .meta { font-size:14px; color:var(--muted); margin-bottom:10px; }
+    .price { font-weight:700; margin-top:auto; }
+    .card .actions { display:flex; gap:10px; margin-top:10px; }
+    .link { padding:10px 12px; background:#232a34; border-radius:10px; color:var(--text); font-weight:600; font-size:14px; border:1px solid #2a313d; }
+    .buy { padding:10px 12px; background:var(--accent); color:#0b0d11; border-radius:10px; font-weight:700; font-size:14px; border:0; cursor:pointer; }
+    .section { margin:40px 0; }
+    .trust { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .trust .item { background:var(--card); border:1px solid #232a34; border-radius:12px; padding:14px; }
+    footer { color:var(--muted); padding:30px 0 60px; }
+    .cart { position:fixed; right:20px; bottom:20px; background:var(--card); border:1px solid #232a34; border-radius:14px; padding:12px; width:280px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+    .cart h3 { margin:0 0 8px; }
+    .cart-item { display:flex; justify-content:space-between; margin:8px 0; font-size:14px; }
+    .cart .checkout { width:100%; margin-top:10px; }
+    @media (max-width:900px){ .hero{ grid-template-columns:1fr; } .grid{ grid-template-columns:1fr 1fr; } }
+    @media (max-width:600px){ .grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Buy Once Co.</div>
+      <nav>
+        <a href="#shop">Shop</a>
+        <a href="#why">Why buy-once</a>
+        <a href="#service">Service & repairs</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Buy once, use forever.</h1>
+        <p>We curate repairable, material-first products with lifetime support. No gimmicks—just things worth owning.</p>
+        <a class="btn" href="#shop">Shop the essentials</a>
+        <div class="badges">
+          <span class="badge">Lifetime repairable</span>
+          <span class="badge">Parts guaranteed</span>
+          <span class="badge">Material-first design</span>
+          <span class="badge">Field-tested</span>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1515165562835-c4c2b94588cc?q=80&w=1200&auto=format&fit=crop" alt="Crafted tools on a bench">
+    </section>
+
+    <section id="shop" class="section">
+      <h2>Featured products</h2>
+      <div class="grid" id="product-grid">
+        <!-- Product cards injected by JS -->
+      </div>
+    </section>
+
+    <section id="why" class="section">
+      <h2>Why buy-once</h2>
+      <div class="trust">
+        <div class="item">
+          <h3>Total cost of ownership</h3>
+          <p>A $200 tool that lasts 20 years beats five $60 tools that fail. We do the math for you.</p>
+        </div>
+        <div class="item">
+          <h3>Repair over replace</h3>
+          <p>We stock parts and publish repair guides for everything we sell.</p>
+        </div>
+        <div class="item">
+          <h3>Transparent materials</h3>
+          <p>We list alloys, finishes, and failure points—so you know what you’re buying.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="service" class="section">
+      <h2>Service & repairs</h2>
+      <p>Lifetime functional coverage. If it breaks, we help you fix it. Parts kits ship in 48 hours; typical repairs take 15–30 minutes.</p>
+    </section>
+
+    <footer>
+      <p>© Buy Once Co. • Warranty • Returns • Privacy • Accessibility</p>
+    </footer>
+  </div>
+
+  <div class="cart" id="cart">
+    <h3>Your cart</h3>
+    <div id="cart-items"></div>
+    <button class="buy checkout" id="checkout">Proceed to checkout</button>
+    <p class="meta">Secure checkout. Shipping calculated at payment.</p>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id:'kitchen-01',
+        title:'Carbon steel chef’s knife',
+        price:185,
+        img:'https://images.unsplash.com/photo-1588662882065-1bb77a8c52ad?q=80&w=1200&auto=format&fit=crop',
+        meta:'XC75 carbon steel • Full tang • Serviceable',
+        badges:['Lifetime sharpening','Parts: scales & pins','Made in USA']
+      },
+      {
+        id:'tools-01',
+        title:'Precision hand drill',
+        price:129,
+        img:'https://images.unsplash.com/photo-1517638851339-4aa32003c11a?q=80&w=1200&auto=format&fit=crop',
+        meta:'All-metal chassis • Rebuildable gearbox',
+        badges:['Spare gears','Bearings in stock','3-year free service']
+      },
+      {
+        id:'outdoors-01',
+        title:'Waxed canvas field jacket',
+        price:240,
+        img:'https://images.unsplash.com/photo-1516826957135-3b140ac35d9d?q=80&w=1200&auto=format&fit=crop',
+        meta:'14oz waxed canvas • Brass hardware',
+        badges:['Re-wax service','Repair patches','Lifetime hardware']
+      }
+    ];
+
+    const grid = document.getElementById('product-grid');
+    products.forEach(p=>{
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.title}">
+        <div class="content">
+          <div class="title">${p.title}</div>
+          <div class="meta">${p.meta}</div>
+          <div>
+            ${p.badges.map(b=>`<span class="badge" style="margin-right:6px">${b}</span>`).join('')}
+          </div>
+          <div class="price">$${p.price}</div>
+          <div class="actions">
+            <a class="link" href="#">Learn more</a>
+            <button class="buy" data-id="${p.id}">Add to cart</button>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+
+    const cart = [];
+    const cartEl = document.getElementById('cart-items');
+    document.querySelectorAll('.buy').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        const id = e.target.dataset.id;
+        const item = products.find(p=>p.id===id);
+        const existing = cart.find(c=>c.id===id);
+        if(existing){ existing.qty += 1; } else { cart.push({ ...item, qty:1 }); }
+        renderCart();
+      });
+    });
+
+    function renderCart(){
+      cartEl.innerHTML = cart.map(i=>`
+        <div class="cart-item">
+          <span>${i.title} × ${i.qty}</span>
+          <span>$${(i.price*i.qty).toFixed(2)}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('checkout').addEventListener('click', ()=>{
+      const total = cart.reduce((s,i)=>s+i.price*i.qty,0).toFixed(2);
+      alert('Checkout stub — integrate Stripe/Shopify. Total: $'+total);
+    });
+  </script>
+</body>
+</html>
